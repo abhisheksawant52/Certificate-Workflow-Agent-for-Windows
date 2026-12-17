@@ -1,0 +1,9 @@
+vendor/
+.venv/
+agent_data/
+portal-browser-profile/
+credentials.json
+token.json
+google-token.json
+*.sqlite3
+__pycache__/
