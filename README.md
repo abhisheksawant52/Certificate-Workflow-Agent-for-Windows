@@ -12,7 +12,13 @@ A local Windows desktop app for managing the certificate process. It reads the l
 - Can add the approved portrait to the downloaded certificate PDF at the upper-right placement shown in the sample, or open Canva for a manual edit.
 - Keeps portal passwords out of the app. You sign in locally; the persistent Playwright browser profile stays on this Windows user profile.
 
-## Install on your Windows laptop
+## Quick start
+
+For normal use, run **`setup_windows.bat`** once, then run **`start_agent.bat`** whenever you want to open the app. The first time you use the agent, sign in to the website in the browser window it opens and complete the site's OTP authentication when prompted. The browser profile saves the login session locally, so you may not need to sign in on later runs; the website can still ask you to authenticate again.
+
+`setup_windows.bat` installs the app's dependencies. It requires Python 3.11 or newer and an internet connection. If setup reports that Python is missing, or if Google access has not yet been configured, see the reference instructions below.
+
+## First-time setup reference
 
 ### Part A: Install Python
 
