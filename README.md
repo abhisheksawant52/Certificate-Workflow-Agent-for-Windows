@@ -14,7 +14,7 @@ A local Windows desktop app for managing the certificate process. It reads the l
 
 ## Quick start
 
-For normal use, run **`setup_windows.bat`** once, then run **`start_agent.bat`** whenever you want to open the app. The first time you use the agent, sign in to the website in the browser window it opens and complete the site's OTP authentication when prompted. The browser profile saves the login session locally, so you may not need to sign in on later runs; the website can still ask you to authenticate again.
+For normal use, run **`setup_windows.bat`** once, then run **`start_agent.bat`** whenever you want to open the app. The response sheet syncs automatically when the app starts. To refresh it later, click **Sync now** in the app; it saves your current settings and reloads the Google Sheet. The first time you use the agent, sign in to the website in the browser window it opens and complete the site's OTP authentication when prompted. The browser profile saves the login session locally, so you may not need to sign in on later runs; the website can still ask you to authenticate again.
 
 `setup_windows.bat` installs the app's dependencies. It requires Python 3.11 or newer and an internet connection. If setup reports that Python is missing, or if Google access has not yet been configured, see the reference instructions below.
 
@@ -55,7 +55,7 @@ The response sheet is prefilled in the app. It uses tab GID `1187210746`; if tha
 
 ## Daily certificate workflow
 
-1. Start the app by double-clicking `start_agent.bat`. It automatically syncs the response sheet on launch; reopen the app whenever you want to refresh the list.
+1. Start the app by double-clicking `start_agent.bat`. It automatically syncs the response sheet on launch. Click **Sync now** whenever you want to refresh the list while the app is open.
 2. Sync reads each response and its exact row-linked photo URL without downloading every file. When you run a selected applicant, it downloads only that row's photo; if the Drive link is a PDF, it extracts the best photo image from the PDF first.
 3. Choose **Prepare photo folder (207×266)**. If form photos were downloaded, the agent uses that folder automatically; otherwise, select the folder containing the source photos. It creates a `_processed` subfolder, preserves each source filename stem (including `row_N`), applies only 90-degree rotations, removes the background locally, composites on white, and crops/resizes to 207×266. No-face results are center-cropped and flagged; outputs below 15 KB are flagged in the CSV report.
 4. Contact-sheet review is available for manual batch preparation. The single-click workflow prepares the selected applicant's matched photo automatically and does not wait for a photo approval prompt.

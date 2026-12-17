@@ -522,6 +522,7 @@ class AgentApp:
         for j in range(6): cfg.columnconfigure(j, weight=1 if j % 2 else 0)
         actions = ttk.Frame(cfg); actions.grid(row=4, column=0, columnspan=6, sticky="ew", pady=(6, 0))
         ttk.Button(actions, text="Save settings", command=self.save_settings).pack(side=LEFT, padx=3)
+        ttk.Button(actions, text="Sync now", command=self.sync).pack(side=LEFT, padx=3)
         ttk.Button(actions, text="Open response sheet", command=lambda: webbrowser.open(SHEET_URL)).pack(side=LEFT, padx=3)
         ttk.Button(actions, text="Open Drive folder", command=self.open_drive).pack(side=LEFT, padx=3)
         ttk.Button(actions, text="Run next certificate automatically", command=self.run_next_teachloop_workflow).pack(side=LEFT, padx=3)
